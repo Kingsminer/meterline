@@ -11,7 +11,7 @@ batch pricing, routing, committed capacity), with total monthly/annual savings.
 
 ```bash
 npm install
-cp .env.example .env.local   # Day 1 needs no keys; intake/email keys come later
+cp .env.example .env.local   # optional: LLM_API_KEY enables plain-English intake
 npm run dev                  # http://localhost:3000
 npm test                     # cost-engine tests (vitest)
 npm run build                # production build
@@ -28,7 +28,15 @@ repo; see `.env.example` for required variables as features land.
 - `lib/engine.ts` — deterministic cost engine. Levers apply in order
   (downgrade → caching → batch → routing → committed 20%) to the running
   cost, so savings never double-count. Quality tiers: [MODEL_TIERS.md](MODEL_TIERS.md).
-- Workload form persists in `localStorage`; results update live.
+- Workload form persists in `localStorage`; results update live, with a
+  lever-contribution chart whose bars sum exactly to the total saving.
+- `app/api/intake/route.ts` + `lib/intake.ts` — plain-English intake: an LLM
+  (any OpenAI-compatible endpoint) extracts structured workload lines,
+  validated against a strict schema before they fill the editable form.
+  AI-guessed fields are badged for review. Per-IP rate limit and a hard
+  daily spend cap (default $5, worst-case cost reserved up front) bound
+  abuse and cost; every failure falls back to the manual form. Prompt and
+  rationale: [PROMPTS.md](PROMPTS.md).
 
 ## Decisions (trade-offs)
 
@@ -46,7 +54,9 @@ repo; see `.env.example` for required variables as features land.
 
 ## Status
 
-Day 1 of a 6-day build (deadline 24 Dec 2026): scaffold, pricing data, cost
-engine + tests, landing page with workload form and results. Plain-English
-intake, email capture, shareable report URLs and OG images land Days 2–4.
+Day 2 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
+pricing data, cost engine and landing page; Day 2 adds plain-English
+intake with schema validation, rate limit + hard daily spend cap, review
+badges for AI-guessed fields, and the lever-contribution chart (18 tests).
+Email capture, shareable report URLs and OG images land Days 3–4.
 See [BUILD_LOG.md](BUILD_LOG.md).

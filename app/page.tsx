@@ -34,9 +34,72 @@ const TASKS: { value: TaskType; label: string }[] = [
 const money = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
+const LEVER_LABELS: Record<string, string> = {
+  downgrade: "Cheaper model",
+  caching: "Prompt caching",
+  batch: "Batch pricing",
+  routing: "Routing simple requests",
+  committed: "Committed capacity (20%)",
+};
+
 export default function Home() {
   const [lines, setLines] = useState<WorkloadLine[]>([DEFAULT_LINE]);
   const [hydrated, setHydrated] = useState(false);
+  const [intakeText, setIntakeText] = useState("");
+  const [intakeStatus, setIntakeStatus] = useState<
+    | { kind: "idle" }
+    | { kind: "loading" }
+    | { kind: "error"; message: string }
+    | { kind: "done"; message: string }
+  >({ kind: "idle" });
+  const [inferred, setInferred] = useState<string[][]>([]);
+
+  async function runIntake() {
+    setIntakeStatus({ kind: "loading" });
+    try {
+      const response = await fetch("/api/intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: intakeText }),
+      });
+      const data = (await response.json()) as {
+        lines?: (WorkloadLine & { inferredFields?: string[] })[];
+        error?: string;
+      };
+      if (!response.ok || !data.lines?.length) {
+        setIntakeStatus({
+          kind: "error",
+          message:
+            data.error ??
+            "AI intake could not process that. The manual form below still works.",
+        });
+        return;
+      }
+      setLines(
+        data.lines.map((l) => ({
+          modelId: l.modelId,
+          requestsPerMonth: l.requestsPerMonth,
+          avgInputTokens: l.avgInputTokens,
+          avgOutputTokens: l.avgOutputTokens,
+          taskType: l.taskType,
+          quality: l.quality,
+          repeatedPrefixShare: l.repeatedPrefixShare,
+          batchableShare: l.batchableShare,
+        })),
+      );
+      setInferred(data.lines.map((l) => l.inferredFields ?? []));
+      setIntakeStatus({
+        kind: "done",
+        message:
+          "Workload lines filled in below — review and edit them before trusting the numbers. Fields the AI had to guess are marked.",
+      });
+    } catch {
+      setIntakeStatus({
+        kind: "error",
+        message: "AI intake is unreachable right now. The manual form below still works.",
+      });
+    }
+  }
 
   useEffect(() => {
     try {
@@ -56,8 +119,15 @@ export default function Home() {
 
   const report = useMemo(() => analyse(lines), [lines]);
 
-  const update = (i: number, patch: Partial<WorkloadLine>) =>
+  const update = (i: number, patch: Partial<WorkloadLine>) => {
     setLines((ls) => ls.map((l, j) => (j === i ? { ...l, ...patch } : l)));
+    // Editing a guessed field means it is no longer a guess.
+    setInferred((all) =>
+      all.map((fields, j) =>
+        j === i ? fields.filter((f) => !(f in patch)) : fields,
+      ),
+    );
+  };
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
@@ -73,11 +143,61 @@ export default function Home() {
         </p>
       </header>
 
+      <section aria-label="Describe your workload" className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
+        <h2 className="font-semibold">Describe it in plain English</h2>
+        <p className="mt-1 text-sm text-zinc-400">
+          Example: &ldquo;We run a support chatbot on GPT-4o, about 10,000 chats a day,
+          roughly 2,500 input and 400 output tokens each. Most of the input is the same
+          system prompt. Quality has to stay high, and nothing can wait.&rdquo;
+        </p>
+        <label htmlFor="intake" className="mt-3">
+          Your workload, in your own words
+        </label>
+        <textarea
+          id="intake"
+          rows={4}
+          maxLength={4000}
+          value={intakeText}
+          onChange={(e) => setIntakeText(e.target.value)}
+          placeholder="Model, volume, token counts, task, quality needs…"
+          className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100"
+        />
+        <div className="mt-3 flex items-center gap-3">
+          <button
+            className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-zinc-950 disabled:opacity-50"
+            disabled={intakeStatus.kind === "loading" || intakeText.trim().length < 10}
+            onClick={runIntake}
+          >
+            {intakeStatus.kind === "loading" ? "Reading…" : "Fill the form for me"}
+          </button>
+          <p className="text-xs text-zinc-500">
+            AI only fills the form — all pricing maths is deterministic code you can audit.
+          </p>
+        </div>
+        {intakeStatus.kind === "error" && (
+          <p role="alert" className="mt-3 rounded-lg border border-amber-800 bg-amber-950/40 p-3 text-sm text-amber-200">
+            {intakeStatus.message}
+          </p>
+        )}
+        {intakeStatus.kind === "done" && (
+          <p className="mt-3 rounded-lg border border-emerald-800 bg-emerald-950/40 p-3 text-sm text-emerald-200">
+            {intakeStatus.message}
+          </p>
+        )}
+      </section>
+
       <section aria-label="Workload" className="mt-10 space-y-4">
         {lines.map((line, i) => (
           <div key={i} className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-semibold">Workload line {i + 1}</h2>
+              <h2 className="font-semibold">
+                Workload line {i + 1}
+                {inferred[i]?.length ? (
+                  <span className="ml-2 rounded-full bg-amber-950 px-2 py-0.5 text-xs font-normal text-amber-300">
+                    AI guessed: {inferred[i].join(", ")} — please check
+                  </span>
+                ) : null}
+              </h2>
               {lines.length > 1 && (
                 <button
                   className="text-sm text-red-400 hover:underline"
@@ -204,6 +324,38 @@ export default function Home() {
             <p className="mt-1 text-3xl font-bold">{money(report.annualSavingUsd)}<span className="text-base text-zinc-400">/yr</span></p>
           </div>
         </div>
+
+        {report.monthlySavingUsd > 0 && (
+          <div className="mt-4 rounded-2xl border border-zinc-800 p-5">
+            <h3 className="text-sm font-semibold">Where the saving comes from</h3>
+            <ul className="mt-3 space-y-2">
+              {report.leverTotals
+                .filter((l) => l.savingUsd > 0.5)
+                .map((l) => (
+                  <li key={l.lever} className="flex items-center gap-3 text-sm">
+                    <span className="w-48 shrink-0 text-zinc-400">
+                      {LEVER_LABELS[l.lever]}
+                    </span>
+                    <span className="h-3 flex-1 overflow-hidden rounded bg-zinc-900">
+                      <span
+                        className="block h-full bg-emerald-500"
+                        style={{
+                          width: `${Math.max(2, (l.savingUsd / report.monthlySavingUsd) * 100)}%`,
+                        }}
+                      />
+                    </span>
+                    <span className="w-28 shrink-0 text-right">
+                      −{money(l.savingUsd)}/mo
+                    </span>
+                  </li>
+                ))}
+            </ul>
+            <p className="mt-2 text-xs text-zinc-500">
+              Levers apply in order to the remaining cost, so the bars sum exactly to
+              the total saving — nothing is double-counted.
+            </p>
+          </div>
+        )}
 
         {report.monthlySavingUsd > 1000 ? (
           <div className="mt-4 rounded-2xl bg-emerald-500 p-5 text-zinc-950">

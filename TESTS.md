@@ -16,6 +16,20 @@ every push to main (`.github/workflows/ci.yml`).
 | handles zero workload without NaN or negative savings | Edge case |
 | pricing table covers 6 providers with 3 models each | Data completeness guard |
 
-Coming with Day 2 intake: ≥2 tests validating LLM structured output against
-the schema (valid payload accepted, malformed/out-of-range rejected with
-fallback), per the brief's minimum of 8 tests total.
+## tests/intake.test.ts — LLM intake validation + guards (10 tests, Day 2)
+
+| Test | Covers |
+|---|---|
+| accepts a valid payload and keeps inferred-field markers | Happy-path schema validation |
+| parses fenced JSON from the model | ```json fences tolerated |
+| rejects non-JSON model output | Malformed output → fallback |
+| rejects unknown models, bad enums and out-of-range shares | Schema bounds (model id, task, quality, 0..1 shares, positive volumes) |
+| rejects empty and oversized line lists, and one bad line poisons the payload | 1..10 lines; whole-payload rejection |
+| rejects invented inferred-field names | inferredFields must name real fields |
+| hard-stops once the daily cap would be exceeded | Daily spend cap reservation |
+| resets the spend counter on a new UTC day | Cap day rollover |
+| rate-limits per IP inside the window, other IPs unaffected | Per-IP sliding window + retry-after |
+| cost estimate is pessimistic: full output budget is always charged | Cap estimate maths |
+
+Total: 18 tests. Not covered yet: live LLM provider call (no key in CI;
+the route's fallback paths are exercised manually) and UI rendering.

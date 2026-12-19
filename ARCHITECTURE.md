@@ -23,9 +23,22 @@ lib/engine.ts  analyse(lines)  ── pure, deterministic, no network
 Results view (headline numbers, per-line breakdown, lever chips)
 ```
 
-Planned (Days 2–4): plain-English intake → server route → LLM structured
-output → schema validation → user reviews/edits lines → same engine.
-Email capture + shareable report URL + OG image → server routes + DB.
+## Data flow (Day 2 intake)
+
+```
+Plain-English description (browser)
+        │  POST /api/intake (server route, key stays server-side)
+        ▼
+Rate limit (5/IP/10min) + hard daily spend cap reservation ($5 default)
+        ▼
+LLM structured output (JSON) → lib/intake.ts schema validation
+        │  invalid / timeout / cap hit → { fallback: true }, manual form
+        ▼
+Lines fill the editable form, AI-guessed fields badged → same engine
+```
+
+Planned (Days 3–4): email capture + shareable report URL + OG image →
+server routes + DB.
 
 ## Cost engine lever order (no double-counting)
 
@@ -48,10 +61,19 @@ whatever is left, so it goes last.
 
 ## Bounding LLM cost/latency (Day 2 intake)
 
-Server route only, API key never in client bundle. Per-IP rate limit, max
-input length, hard daily spend cap ($5) with graceful fallback to the manual
-form when the cap is hit. The LLM only extracts structured workload lines;
-all money math stays deterministic code.
+Server route only (`app/api/intake/route.ts`), API key never in client
+bundle. Input capped at 4,000 chars, per-IP rate limit 5 calls/10 min, and
+a hard daily spend cap (default $5): each call reserves its worst-case
+estimated cost before the provider is contacted and keeps the reservation
+on failure, so the cap can stop intake early but never overshoot. Guards
+are in-memory per instance (`lib/intake-guard.ts`) — right for a
+single-instance MVP; a shared store (Postgres/Redis) behind the same
+interface is the scale path, and a restart resetting the counter is why
+the default cap is small. Provider is any OpenAI-compatible endpoint
+(`LLM_BASE_URL`/`LLM_MODEL`); with no key configured, intake returns a
+clear fallback and the manual form does the same maths. The LLM only
+extracts structured workload lines; all money math stays deterministic
+code. Prompt + rationale: PROMPTS.md.
 
 ## At 10,000 reports/day
 
