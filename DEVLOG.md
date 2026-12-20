@@ -20,3 +20,15 @@ reserved before each call) bound abuse; every failure falls back to the
 manual form. Also added the lever-contribution chart. 18 tests passing,
 production build green. No API key yet, so live prompt tuning waits for
 deploy. Tomorrow: shareable report links, email capture, deploy prep.
+
+## 2026-12-20 — Day 3
+
+Shareable reports are live in code: copy a link and anyone opening it sees
+the same report, recomputed server-side from the workload encoded in the
+URL — no database, no expiry, and link previews show the headline saving
+via a dynamic OG image. Email capture now segments honestly by computed
+saving: big savers get an implementation-call offer, small savers are told
+their stack is already efficient and offered price-drop alerts. Deploy
+guide and a health endpoint are ready so going live is a few clicks once
+hosting and an LLM key exist. 23 tests passing, production build green.
+Tomorrow: pricing re-verification and polish.

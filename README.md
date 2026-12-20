@@ -17,8 +17,8 @@ npm test                     # cost-engine tests (vitest)
 npm run build                # production build
 ```
 
-Deploy: any Node host (Vercel/Netlify/Cloudflare/Render). No secrets in the
-repo; see `.env.example` for required variables as features land.
+Deploy: any Node host (Vercel/Netlify/Cloudflare/Render) — step-by-step in
+[DEPLOY.md](DEPLOY.md). No secrets in the repo; see `.env.example`.
 
 ## How it works
 
@@ -30,6 +30,15 @@ repo; see `.env.example` for required variables as features land.
   cost, so savings never double-count. Quality tiers: [MODEL_TIERS.md](MODEL_TIERS.md).
 - Workload form persists in `localStorage`; results update live, with a
   lever-contribution chart whose bars sum exactly to the total saving.
+- `lib/share.ts` + `app/r/[code]/` — shareable report links: the workload
+  is encoded (versioned, schema-validated) into the URL itself, so reports
+  need no database and never expire. Each report page recomputes the numbers
+  server-side and ships a dynamic OG image with the headline saving.
+- `app/api/leads/route.ts` + `lib/leads.ts` — email capture segmented by
+  computed saving (recomputed server-side, never trusted from the client):
+  over $1,000/mo gets an implementation-call offer, under $50/mo is told
+  honestly the stack is already efficient and offered price-drop alerts.
+  Leads forward to `LEAD_WEBHOOK_URL` when set (in-memory preview otherwise).
 - `app/api/intake/route.ts` + `lib/intake.ts` — plain-English intake: an LLM
   (any OpenAI-compatible endpoint) extracts structured workload lines,
   validated against a strict schema before they fill the editable form.
@@ -54,9 +63,11 @@ repo; see `.env.example` for required variables as features land.
 
 ## Status
 
-Day 2 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
-pricing data, cost engine and landing page; Day 2 adds plain-English
-intake with schema validation, rate limit + hard daily spend cap, review
-badges for AI-guessed fields, and the lever-contribution chart (18 tests).
-Email capture, shareable report URLs and OG images land Days 3–4.
+Day 3 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
+pricing data, cost engine and landing page; Day 2 added plain-English
+intake with schema validation, rate limit + hard daily spend cap, and the
+lever-contribution chart; Day 3 adds shareable report links with dynamic
+OG images, segmented email capture, a health endpoint and deploy prep
+(23 tests). Remaining: live deploy, pricing re-verification, user
+interviews, final docs/screenshots.
 See [BUILD_LOG.md](BUILD_LOG.md).

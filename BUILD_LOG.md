@@ -82,3 +82,49 @@ Tomorrow:
 - Shareable report link (encoded report state) + OG image.
 - Email capture with honest <$50/mo and >$1000/mo states.
 - Deploy preparation (Vercel/Netlify) so the live URL exists early.
+
+## Day 3 — 2026-12-20
+
+Hours worked: 2.5
+
+Shipped today:
+- Shareable report links with no database: the workload is encoded as
+  versioned base64url tuples in /r/<code> (lib/share.ts), decoded and
+  validated server-side with the same strict schema as LLM intake, so a
+  tampered link is rejected whole. Report page recomputes the numbers with
+  the deterministic engine; dynamic OG image (next/og) shows the headline
+  saving in link previews; page metadata carries the saving too.
+- "Copy shareable report link" on the home page, with plain copy that
+  anyone with the link can see the report.
+- Email capture (components/EmailCapture.tsx, app/api/leads/route.ts,
+  lib/leads.ts) segmented by saving recomputed server-side from the share
+  code: >$1,000/mo implementation-call offer, $50–$1,000 report copy,
+  <$50/mo honest "already efficient" + price-drop alerts. Leads forward to
+  LEAD_WEBHOOK_URL when configured; in-memory store keeps the flow working
+  in preview (documented as reset-on-restart).
+- Deploy preparation: DEPLOY.md (Vercel/Netlify steps, env vars, smoke
+  checklist), GET /api/health reporting which integrations are configured,
+  .env.example updated.
+- 5 new tests (23 total): share round-trip/corruption/tamper, lead
+  segmentation boundaries and email normalisation. Tests, typecheck, lint
+  and production build all pass; production smoke test verified home,
+  health, report page, OG PNG, lead capture segment, bad-email 400 and
+  corrupted-link error page.
+
+Learned:
+- Encoding state in the URL removes the database from the critical path
+  entirely; the honest costs are link visibility and no revocation, both
+  acceptable for a free report and stated in the UI/docs.
+- next/og (Satori) is strict: every multi-child element needs explicit
+  display:flex and interpolated text should be a single string — caught by
+  smoke-testing the OG route, not just building it.
+
+Stuck on:
+- Live deploy still needs a Vercel/Netlify account and an LLM API key for
+  live intake; DEPLOY.md makes both a few clicks once accounts exist.
+- Lead storage is webhook-or-memory until a database is provisioned.
+
+Tomorrow:
+- Pricing re-verification against live provider pages (flagged Day 1).
+- Accessibility/UX polish pass and empty/error states.
+- Submission assets: screenshots, README live-URL slot, final checks.

@@ -31,5 +31,24 @@ every push to main (`.github/workflows/ci.yml`).
 | rate-limits per IP inside the window, other IPs unaffected | Per-IP sliding window + retry-after |
 | cost estimate is pessimistic: full output budget is always charged | Cap estimate maths |
 
-Total: 18 tests. Not covered yet: live LLM provider call (no key in CI;
+## tests/share.test.ts — shareable report links (3 tests, Day 3)
+
+| Test | Covers |
+|---|---|
+| round-trips workload lines through the share code | Encode → decode identity, version prefix |
+| rejects corrupted, unversioned and oversized codes | Tamper/corruption handling, length cap |
+| rejects a tampered code with an unknown model or bad share | Same strict schema as intake |
+
+## tests/leads.test.ts — email capture (2 tests, Day 3)
+
+| Test | Covers |
+|---|---|
+| segments by monthly saving with honest tails | $50 / $1,000 boundaries |
+| normalises valid emails and rejects invalid ones | Trim/lowercase, format validation |
+
+Total: 23 tests. Not covered yet: live LLM provider call (no key in CI;
 the route's fallback paths are exercised manually) and UI rendering.
+Day 3 manual smoke test against the production build: home 200,
+`/api/health` ok, report page renders, OG image returns PNG, lead capture
+returns the implementation-call segment, bad email returns 400, corrupted
+report link shows the friendly error page.

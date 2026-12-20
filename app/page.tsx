@@ -8,6 +8,8 @@ import {
   type TaskType,
   type WorkloadLine,
 } from "@/lib/engine";
+import { encodeShareCode } from "@/lib/share";
+import EmailCapture from "@/components/EmailCapture";
 
 const STORAGE_KEY = "meterline-workload-v1";
 
@@ -53,6 +55,17 @@ export default function Home() {
     | { kind: "done"; message: string }
   >({ kind: "idle" });
   const [inferred, setInferred] = useState<string[][]>([]);
+  const [shareStatus, setShareStatus] = useState<string>("");
+
+  async function copyShareLink() {
+    const url = `${window.location.origin}/r/${encodeShareCode(lines)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareStatus("Shareable report link copied — anyone with it sees this report.");
+    } catch {
+      setShareStatus(url);
+    }
+  }
 
   async function runIntake() {
     setIntakeStatus({ kind: "loading" });
@@ -357,17 +370,20 @@ export default function Home() {
           </div>
         )}
 
-        {report.monthlySavingUsd > 1000 ? (
-          <div className="mt-4 rounded-2xl bg-emerald-500 p-5 text-zinc-950">
-            <p className="text-lg font-bold">You could save {money(report.monthlySavingUsd)}/month.</p>
-            <p className="text-sm">Meterline can implement this for you — book a call and we will do the migration with you. (Call booking lands later this week.)</p>
-          </div>
-        ) : report.monthlySavingUsd < 50 ? (
-          <p className="mt-4 rounded-2xl border border-zinc-800 p-4 text-sm text-zinc-300">
-            Honestly, your stack is already close to efficient — potential saving is under
-            $50/month. Price-drop alerts for your stack are coming later this week.
-          </p>
-        ) : null}
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <button
+            className="rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-300 hover:bg-emerald-950/40"
+            onClick={copyShareLink}
+          >
+            Copy shareable report link
+          </button>
+          {shareStatus && <p className="break-all text-xs text-zinc-400">{shareStatus}</p>}
+        </div>
+
+        <EmailCapture
+          monthlySavingUsd={report.monthlySavingUsd}
+          shareCode={encodeShareCode(lines)}
+        />
 
         <div className="mt-6 space-y-3">
           {report.lines.map((r, i) => (

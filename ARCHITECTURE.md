@@ -37,8 +37,24 @@ LLM structured output (JSON) → lib/intake.ts schema validation
 Lines fill the editable form, AI-guessed fields badged → same engine
 ```
 
-Planned (Days 3–4): email capture + shareable report URL + OG image →
-server routes + DB.
+## Data flow (Day 3 share + leads)
+
+```
+Copy share link → /r/v1.<base64url workload tuples>   (lib/share.ts)
+        │  decoded + strict-schema validated server-side
+        ▼
+Report page + dynamic OG image (next/og) — same deterministic engine
+Email capture → POST /api/leads → saving recomputed server-side from the
+share code → segment (call / report copy / price alerts) → LEAD_WEBHOOK_URL
+forward, or in-memory store in preview
+```
+
+Why no database yet: encoding the workload in the URL makes reports
+self-contained, free to host anywhere and impossible to expire; the costs
+are that anyone with the link sees the workload (stated in the UI) and
+there is no revocation. A DB-backed short-id is the scale path if reports
+need privacy or analytics. Leads follow the same pattern: webhook-first,
+database behind the same route when volume justifies it.
 
 ## Cost engine lever order (no double-counting)
 
