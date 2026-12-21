@@ -14,7 +14,7 @@ every push to main (`.github/workflows/ci.yml`).
 | caching and batch only save when their shares are non-zero | Lever gating on user shares |
 | committed capacity is exactly 20% of the pre-committed remainder | Committed lever math |
 | handles zero workload without NaN or negative savings | Edge case |
-| pricing table covers 6 providers with 3 models each | Data completeness guard |
+| pricing table covers 6 providers, at least 2 models each | Data completeness guard (DeepSeek sells 2) |
 
 ## tests/intake.test.ts — LLM intake validation + guards (10 tests, Day 2)
 
@@ -46,7 +46,17 @@ every push to main (`.github/workflows/ci.yml`).
 | segments by monthly saving with honest tails | $50 / $1,000 boundaries |
 | normalises valid emails and rejects invalid ones | Trim/lowercase, format validation |
 
-Total: 23 tests. Not covered yet: live LLM provider call (no key in CI;
+## tests/workload.test.ts — sanitisation, presets, pricing sanity (5 tests, Day 4)
+
+| Test | Covers |
+|---|---|
+| replaces removed/unknown models instead of crashing the engine | Old localStorage after a model removal |
+| clamps NaN, negatives and shares above 100% | Form input hygiene |
+| always returns 1..MAX_LINES lines from stored state | Corrupted/oversized storage |
+| every preset uses a current model and produces a finite report | Example workloads stay valid |
+| pricing table sanity: positive prices, cache never above input | Re-verified Mistral/DeepSeek values pinned |
+
+Total: 28 tests. Not covered yet: live LLM provider call (no key in CI;
 the route's fallback paths are exercised manually) and UI rendering.
 Day 3 manual smoke test against the production build: home 200,
 `/api/health` ok, report page renders, OG image returns PNG, lead capture

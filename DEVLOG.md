@@ -32,3 +32,15 @@ their stack is already efficient and offered price-drop alerts. Deploy
 guide and a health endpoint are ready so going live is a few clicks once
 hosting and an LLM key exist. 23 tests passing, production build green.
 Tomorrow: pricing re-verification and polish.
+
+## 2026-12-21 — Day 4
+
+Pricing honesty day: re-checked the three flagged providers against their
+official pages and found two line-ups had changed. Mistral is now Large 4 /
+Magistral Medium / Small 4 with batch 50% confirmed; DeepSeek sells two
+models with peak/off-peak pricing, so Meterline uses peak prices and dropped
+the retired entries (17 models total). Groq's page no longer lists per-token
+prices, so those stay flagged. Also shipped one-click example workloads, an
+in-page price list, input sanitisation so old saved workloads cannot crash
+the app after a model removal, and accessibility polish. 28 tests passing,
+production build green. Tomorrow: final checks and submission assets.

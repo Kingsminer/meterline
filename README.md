@@ -22,7 +22,8 @@ Deploy: any Node host (Vercel/Netlify/Cloudflare/Render) — step-by-step in
 
 ## How it works
 
-- `lib/pricing.ts` — list prices for 18 models across 6 providers
+- `lib/pricing.ts` — list prices for 17 models across 6 providers
+  (Mistral/DeepSeek re-verified against official pages 2026-12-21)
   (OpenAI, Anthropic, Google, Mistral, DeepSeek, Llama on Groq).
   Sources: [PRICING_SOURCES.md](PRICING_SOURCES.md).
 - `lib/engine.ts` — deterministic cost engine. Levers apply in order
@@ -63,11 +64,13 @@ Deploy: any Node host (Vercel/Netlify/Cloudflare/Render) — step-by-step in
 
 ## Status
 
-Day 3 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
+Day 4 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
 pricing data, cost engine and landing page; Day 2 added plain-English
 intake with schema validation, rate limit + hard daily spend cap, and the
-lever-contribution chart; Day 3 adds shareable report links with dynamic
-OG images, segmented email capture, a health endpoint and deploy prep
-(23 tests). Remaining: live deploy, pricing re-verification, user
-interviews, final docs/screenshots.
+lever-contribution chart; Day 3 added shareable report links with dynamic
+OG images, segmented email capture, a health endpoint and deploy prep;
+Day 4 re-verified Mistral/DeepSeek pricing against official pages
+(corrected line-ups, 17 models), added example-workload presets, input
+sanitisation, an in-page price list and accessibility polish (28 tests).
+Remaining: live deploy, user interviews, final docs/screenshots.
 See [BUILD_LOG.md](BUILD_LOG.md).

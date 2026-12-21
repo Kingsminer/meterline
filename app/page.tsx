@@ -9,6 +9,7 @@ import {
   type WorkloadLine,
 } from "@/lib/engine";
 import { encodeShareCode } from "@/lib/share";
+import { MAX_LINES, PRESETS, percentToShare, sanitizeLines } from "@/lib/workload";
 import EmailCapture from "@/components/EmailCapture";
 
 const STORAGE_KEY = "meterline-workload-v1";
@@ -119,7 +120,7 @@ export default function Home() {
       const saved = localStorage.getItem(STORAGE_KEY);
       // One-time hydration from localStorage after mount (client-only store).
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved) setLines(JSON.parse(saved) as WorkloadLine[]);
+      if (saved) setLines(sanitizeLines(JSON.parse(saved), DEFAULT_LINE));
     } catch {
       /* corrupted storage: keep defaults */
     }
@@ -150,11 +151,34 @@ export default function Home() {
           Your LLM bill is probably 40% too high.
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-zinc-400">
-          Add your workload below. We price it against 18 models from 6 providers and
+          Add your workload below. We price it against {MODELS.length} models from 6 providers and
           show exactly what cheaper models, prompt caching, batch pricing and routing
           would save you. Free, no login, nothing stored on a server yet.
         </p>
       </header>
+
+      <section aria-label="Example workloads" className="mt-8">
+        <p className="text-center text-sm text-zinc-400">
+          No numbers handy? Start from an example, then edit:
+        </p>
+        <div className="mt-3 flex flex-wrap justify-center gap-2">
+          {PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              title={preset.description}
+              className="rounded-full border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-900"
+              onClick={() => {
+                setLines(preset.lines.map((l) => ({ ...l })));
+                setInferred([]);
+                setShareStatus("");
+              }}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      </section>
 
       <section aria-label="Describe your workload" className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
         <h2 className="font-semibold">Describe it in plain English</h2>
@@ -188,12 +212,12 @@ export default function Home() {
           </p>
         </div>
         {intakeStatus.kind === "error" && (
-          <p role="alert" className="mt-3 rounded-lg border border-amber-800 bg-amber-950/40 p-3 text-sm text-amber-200">
+          <p role="alert" aria-live="polite" className="mt-3 rounded-lg border border-amber-800 bg-amber-950/40 p-3 text-sm text-amber-200">
             {intakeStatus.message}
           </p>
         )}
         {intakeStatus.kind === "done" && (
-          <p className="mt-3 rounded-lg border border-emerald-800 bg-emerald-950/40 p-3 text-sm text-emerald-200">
+          <p aria-live="polite" className="mt-3 rounded-lg border border-emerald-800 bg-emerald-950/40 p-3 text-sm text-emerald-200">
             {intakeStatus.message}
           </p>
         )}
@@ -214,7 +238,7 @@ export default function Home() {
               {lines.length > 1 && (
                 <button
                   className="text-sm text-red-400 hover:underline"
-                  onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))}
+                  onClick={() => { setLines((ls) => ls.filter((_, j) => j !== i)); setInferred((all) => all.filter((_, j) => j !== i)); }}
                 >
                   Remove
                 </button>
@@ -242,7 +266,7 @@ export default function Home() {
                   type="number"
                   min={0}
                   value={line.requestsPerMonth}
-                  onChange={(e) => update(i, { requestsPerMonth: Number(e.target.value) })}
+                  onChange={(e) => update(i, { requestsPerMonth: Math.max(0, Number(e.target.value) || 0) })}
                 />
               </div>
               <div>
@@ -264,7 +288,7 @@ export default function Home() {
                   type="number"
                   min={0}
                   value={line.avgInputTokens}
-                  onChange={(e) => update(i, { avgInputTokens: Number(e.target.value) })}
+                  onChange={(e) => update(i, { avgInputTokens: Math.max(0, Number(e.target.value) || 0) })}
                 />
               </div>
               <div>
@@ -274,7 +298,7 @@ export default function Home() {
                   type="number"
                   min={0}
                   value={line.avgOutputTokens}
-                  onChange={(e) => update(i, { avgOutputTokens: Number(e.target.value) })}
+                  onChange={(e) => update(i, { avgOutputTokens: Math.max(0, Number(e.target.value) || 0) })}
                 />
               </div>
               <div>
@@ -297,7 +321,7 @@ export default function Home() {
                   min={0}
                   max={100}
                   value={Math.round(line.repeatedPrefixShare * 100)}
-                  onChange={(e) => update(i, { repeatedPrefixShare: Number(e.target.value) / 100 })}
+                  onChange={(e) => update(i, { repeatedPrefixShare: percentToShare(e.target.value) })}
                 />
               </div>
               <div>
@@ -308,21 +332,34 @@ export default function Home() {
                   min={0}
                   max={100}
                   value={Math.round(line.batchableShare * 100)}
-                  onChange={(e) => update(i, { batchableShare: Number(e.target.value) / 100 })}
+                  onChange={(e) => update(i, { batchableShare: percentToShare(e.target.value) })}
                 />
               </div>
             </div>
           </div>
         ))}
         <button
-          className="rounded-lg border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-900"
+          type="button"
+          disabled={lines.length >= MAX_LINES}
+          className="rounded-lg border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-900 disabled:opacity-50"
           onClick={() => setLines((ls) => [...ls, { ...DEFAULT_LINE }])}
         >
-          + Add workload line
+          + Add workload line{lines.length >= MAX_LINES ? ` (max ${MAX_LINES})` : ""}
         </button>
       </section>
 
       <section aria-label="Results" className="mt-10">
+        {report.currentMonthlyUsd === 0 && (
+          <p className="mb-4 rounded-2xl border border-zinc-800 p-5 text-sm text-zinc-400">
+            Add requests and token counts above — or pick an example workload —
+            and your current spend, optimised spend and saving will appear here.
+          </p>
+        )}
+        <p className="sr-only" aria-live="polite">
+          Current spend {money(report.currentMonthlyUsd)} per month, optimised{" "}
+          {money(report.optimisedMonthlyUsd)} per month, saving{" "}
+          {money(report.monthlySavingUsd)} per month.
+        </p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-zinc-800 p-5">
             <p className="text-xs uppercase tracking-wide text-zinc-400">Current spend</p>
@@ -377,7 +414,7 @@ export default function Home() {
           >
             Copy shareable report link
           </button>
-          {shareStatus && <p className="break-all text-xs text-zinc-400">{shareStatus}</p>}
+          {shareStatus && <p aria-live="polite" className="break-all text-xs text-zinc-400">{shareStatus}</p>}
         </div>
 
         <EmailCapture
@@ -414,8 +451,47 @@ export default function Home() {
           double-counted. Routing assumes 30% of requests are simple enough for a small
           model. Committed capacity is a flat 20% off list (Meterline discount assumption).
           Cache-write cost is excluded (prefix assumed already cached). Prices are list
-          prices checked 18 Dec 2026 — sources in PRICING_SOURCES.md in the repo.
+          prices checked 18 Dec 2026, Mistral and DeepSeek re-verified 21 Dec 2026 —
+          sources in PRICING_SOURCES.md in the repo.
         </p>
+
+        <details className="mt-6 rounded-2xl border border-zinc-800 p-4">
+          <summary className="cursor-pointer text-sm font-semibold">
+            The price list behind these numbers ({MODELS.length} models, USD per 1M tokens)
+          </summary>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="text-zinc-400">
+                  <th className="py-1 pr-3">Model</th>
+                  <th className="py-1 pr-3">Input</th>
+                  <th className="py-1 pr-3">Cached input</th>
+                  <th className="py-1 pr-3">Output</th>
+                  <th className="py-1">Batch</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MODELS.map((m) => (
+                  <tr key={m.id} className="border-t border-zinc-900">
+                    <td className="py-1 pr-3">{m.provider} — {m.name}</td>
+                    <td className="py-1 pr-3">${m.inputPer1M}</td>
+                    <td className="py-1 pr-3">
+                      {m.cacheReadPer1M === null ? "—" : `$${m.cacheReadPer1M}`}
+                    </td>
+                    <td className="py-1 pr-3">${m.outputPer1M}</td>
+                    <td className="py-1">
+                      {m.batchDiscount > 0 ? `${m.batchDiscount * 100}% off` : "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-zinc-500">
+            DeepSeek prices are peak-hour list prices (off-peak is half), so savings
+            are never overstated. Full sources: PRICING_SOURCES.md in the repo.
+          </p>
+        </details>
       </section>
     </main>
   );

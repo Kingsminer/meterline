@@ -128,3 +128,49 @@ Tomorrow:
 - Pricing re-verification against live provider pages (flagged Day 1).
 - Accessibility/UX polish pass and empty/error states.
 - Submission assets: screenshots, README live-URL slot, final checks.
+
+## Day 4 — 2026-12-21
+
+Hours worked: 2.5
+
+Shipped today:
+- Pricing re-verification of the three flagged providers against official
+  pages. Mistral line-up had changed: now Large 4 $0.70/$2.10 (cached input
+  $0.07), Magistral Medium $2/$5, Small 4 $0.15/$0.60; batch 50% confirmed
+  in the official pricing FAQ. DeepSeek's API now sells exactly two models
+  (V4 Pro, V4.1 Flash) with peak/off-peak pricing — peak prices used so
+  savings are never overstated, retired R1/V3/V2 Lite replaced/removed.
+  Table is now 17 models; model ids kept stable where a successor exists so
+  saved workloads and share links keep working. Groq's public pricing page
+  no longer lists per-token prices in readable form, so last published
+  prices are kept and still flagged in PRICING_SOURCES.md.
+- Example-workload presets (support chatbot, document pipeline, code
+  assistant) so a first-time visitor sees a real report in one click.
+- Input sanitisation (lib/workload.ts): stored/form values are clamped
+  (NaN, negatives, shares >100%) and a line referencing a removed model
+  falls back instead of crashing the engine. Add-line capped at 10.
+- In-page price list (all 17 models: input/cached/output/batch) so the
+  numbers behind a report are inspectable without opening the repo.
+- Accessibility/UX polish: visible keyboard focus, aria-live status and
+  results summary, zero-workload empty state, remove-line clears its
+  AI-guessed badges.
+- 5 new tests (28 total): sanitisation, presets, pricing sanity with the
+  re-verified values pinned. Tests, typecheck, lint and production build
+  pass; production smoke test verified home page and report rendering.
+
+Learned:
+- Forcing 3-models-per-provider symmetry would have kept a retired model
+  in the table; accuracy beats symmetry, and the UI now reads the count
+  from the data instead of hardcoding it.
+- Removing a model is a breaking change for saved state: sanitisation has
+  to ship in the same commit as the removal.
+
+Stuck on:
+- Groq per-token prices could not be re-verified from the official page
+  fetched today; flagged honestly rather than silently trusted.
+- Live deploy still needs a Vercel/Netlify account and an LLM API key.
+
+Tomorrow:
+- Final pricing check of OpenAI/Anthropic/Google rows.
+- Submission assets: screenshots, README live-URL slot once deployed.
+- User-interview file status check (real conversations only).

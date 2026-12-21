@@ -24,7 +24,7 @@ Reply with JSON only, no markdown, in exactly this shape:
 "avgOutputTokens":number,"taskType":"chat|classification|summarisation|code|rag|agentic",
 "quality":"frontier|good|cheapest","repeatedPrefixShare":number 0..1,
 "batchableShare":number 0..1,"inferredFields":[field names you guessed]}]}
-modelId must be one of: <18 model ids with provider + name, from lib/pricing.ts>.
+modelId must be one of: <17 model ids with provider + name, from lib/pricing.ts>.
 Rules: one line per distinct workload the user describes (max 10).
 Convert daily/weekly volumes to requestsPerMonth (daily x30, weekly x4.33).
 If the user gives total monthly tokens instead of per-request tokens, divide by requests.

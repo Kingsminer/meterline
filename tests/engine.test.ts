@@ -72,10 +72,13 @@ describe("cost engine", () => {
     expect(Number.isFinite(r.monthlySavingUsd)).toBe(true);
   });
 
-  it("pricing table covers 6 providers with 3 models each", () => {
+  it("pricing table covers 6 providers, at least 2 models each", () => {
+    // DeepSeek's current API sells exactly 2 models (re-verified
+    // 2026-12-21), so symmetry is not forced with a retired model.
     const providers = new Map<string, number>();
     for (const m of MODELS) providers.set(m.provider, (providers.get(m.provider) ?? 0) + 1);
     expect(providers.size).toBe(6);
-    for (const count of providers.values()) expect(count).toBe(3);
+    for (const count of providers.values()) expect(count).toBeGreaterThanOrEqual(2);
+    expect(MODELS).toHaveLength(17);
   });
 });

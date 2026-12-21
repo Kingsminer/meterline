@@ -1,6 +1,7 @@
 /**
  * Published list prices, USD per 1M tokens. Sources + dates: PRICING_SOURCES.md
- * Prices checked 2026-12-18 against provider pricing pages (see that file for
+ * Prices first checked 2026-12-18; Mistral + DeepSeek re-verified 2026-12-21
+ * against official pages (see that file for
  * per-provider URLs and uncertainty notes). cacheRead/cacheWrite are null where
  * the provider does not publish prompt-cache pricing for that model.
  * batchDiscount is the fraction saved on batch API pricing (0.5 = 50% off).
@@ -36,16 +37,23 @@ export const MODELS: ModelPrice[] = [
   { id: "gemini-2.5-flash", provider: "Google", name: "Gemini 2.5 Flash", tier: 2, inputPer1M: 0.3, outputPer1M: 2.5, cacheReadPer1M: 0.03, cacheWritePer1M: null, batchDiscount: 0.5 },
   { id: "gemini-2.5-flash-lite", provider: "Google", name: "Gemini 2.5 Flash-Lite", tier: 1, inputPer1M: 0.1, outputPer1M: 0.4, cacheReadPer1M: 0.01, cacheWritePer1M: null, batchDiscount: 0.5 },
 
-  // Mistral — https://mistral.ai/pricing
-  { id: "mistral-large", provider: "Mistral", name: "Mistral Large", tier: 2, inputPer1M: 2, outputPer1M: 6, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0.5 },
-  { id: "mistral-medium", provider: "Mistral", name: "Mistral Medium", tier: 2, inputPer1M: 0.4, outputPer1M: 2, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0.5 },
-  { id: "mistral-small", provider: "Mistral", name: "Mistral Small", tier: 1, inputPer1M: 0.1, outputPer1M: 0.3, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0.5 },
+  // Mistral — https://docs.mistral.ai/inference/pricing (re-verified 2026-12-21).
+  // Ids kept stable from Day 1 so saved workloads/share links keep working;
+  // display names + prices are the current line-up. Batch = 50% off
+  // (official pricing FAQ). Small 4 publishes no cached-input price ("-").
+  { id: "mistral-large", provider: "Mistral", name: "Mistral Large 4", tier: 2, inputPer1M: 0.7, outputPer1M: 2.1, cacheReadPer1M: 0.07, cacheWritePer1M: null, batchDiscount: 0.5 },
+  { id: "mistral-medium", provider: "Mistral", name: "Magistral Medium", tier: 2, inputPer1M: 2, outputPer1M: 5, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0.5 },
+  { id: "mistral-small", provider: "Mistral", name: "Mistral Small 4", tier: 1, inputPer1M: 0.15, outputPer1M: 0.6, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0.5 },
 
   // DeepSeek — https://api-docs.deepseek.com/quick_start/pricing
-  { id: "deepseek-r1", provider: "DeepSeek", name: "DeepSeek R1 (reasoner)", tier: 3, inputPer1M: 0.55, outputPer1M: 2.19, cacheReadPer1M: 0.14, cacheWritePer1M: null, batchDiscount: 0 },
-  { id: "deepseek-v3", provider: "DeepSeek", name: "DeepSeek V3 (chat)", tier: 2, inputPer1M: 0.27, outputPer1M: 1.1, cacheReadPer1M: 0.07, cacheWritePer1M: null, batchDiscount: 0 },
-  // Legacy small model; price is the least certain in this table (see PRICING_SOURCES.md).
-  { id: "deepseek-v2-lite", provider: "DeepSeek", name: "DeepSeek V2 Lite", tier: 1, inputPer1M: 0.14, outputPer1M: 0.28, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0 },
+  // (re-verified 2026-12-21). The current API sells two models with
+  // peak/off-peak pricing (off-peak = half); PEAK prices are used here so
+  // savings are never overstated. Legacy R1/V3/V2 Lite are retired from
+  // the official page, so V2 Lite was removed (17 models total) and the
+  // two surviving ids now carry the current names. No batch discount is
+  // published; off-peak hours are the discount, not modelled as batch.
+  { id: "deepseek-r1", provider: "DeepSeek", name: "DeepSeek V4 Pro", tier: 3, inputPer1M: 1.32, outputPer1M: 3.96, cacheReadPer1M: 0.044, cacheWritePer1M: null, batchDiscount: 0 },
+  { id: "deepseek-v3", provider: "DeepSeek", name: "DeepSeek V4.1 Flash", tier: 2, inputPer1M: 0.3, outputPer1M: 1.2, cacheReadPer1M: 0.006, cacheWritePer1M: null, batchDiscount: 0 },
 
   // Open-weight hosted: Llama on Groq — https://groq.com/pricing
   { id: "llama-3.3-70b-groq", provider: "Groq (open-weight)", name: "Llama 3.3 70B", tier: 2, inputPer1M: 0.59, outputPer1M: 0.79, cacheReadPer1M: null, cacheWritePer1M: null, batchDiscount: 0.5 },
