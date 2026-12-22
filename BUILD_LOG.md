@@ -174,3 +174,45 @@ Tomorrow:
 - Final pricing check of OpenAI/Anthropic/Google rows.
 - Submission assets: screenshots, README live-URL slot once deployed.
 - User-interview file status check (real conversations only).
+
+## Day 5 — 2026-12-22
+
+Hours worked: 2
+
+Shipped today:
+- Final pricing re-verification (OpenAI/Anthropic/Google). OpenAI prices
+  unchanged (GPT-4o $2.50/$10, GPT-4o mini $0.15/$0.60, GPT-4.1 nano
+  $0.10/$0.40). Anthropic's Opus 4.1 / Sonnet 4.5 are retired on the
+  Claude API, replaced with the current line-up: Opus 5.5 $4/$20,
+  Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 (prompts up to 100k tokens;
+  the over-100k rate is documented). Google rerouted Gemini 2.5 Pro/Flash
+  on 2026-12-01 to Gemini 3.8 Flash ($0.75/$3.75 introductory, doubles
+  2027-01-01) and 3.5 Flash-Lite ($0.30/$2.50), billed at the new rates —
+  table now shows what is actually billed. Model ids kept stable so saved
+  workloads and share links keep working. Where a saving could not be
+  sourced (3.8 Flash cache/batch), it is modelled as none rather than
+  guessed. PRICING_SOURCES.md and MODEL_TIERS.md updated.
+- SUBMISSION.md: exact checklist for the 24 Dec deadline — what is done,
+  what is left (live deploy + URL in README, LLM key in host env,
+  screenshots, user interviews, private-window check).
+- USER_INTERVIEWS.md template (empty on purpose: real conversations only).
+- Engine test expectation updated to Opus 5.5 pricing; pricing sanity
+  test now pins the re-verified Anthropic/Google/OpenAI rows.
+  28 tests, typecheck, lint and production build pass; production smoke
+  test verified home page (200, new model names rendered) and /api/health.
+
+Learned:
+- A pricing table rots in weeks, not months: two of three providers had
+  retired or rerouted the exact rows compiled four days earlier. The
+  re-verification pass is not polish, it is correctness.
+- Introductory prices (3.8 Flash) need an expiry note in the source file,
+  or the table silently becomes wrong on a known date.
+
+Stuck on:
+- Live deploy still needs a Vercel/Netlify account and an LLM API key.
+- User interviews still need Omkar's 3 real conversations.
+
+Tomorrow (Day 6, 23 Dec):
+- Submission-readiness check against the assignment requirements.
+- Screenshots/README live-URL slot if deploy account exists by then.
+- Final docs pass; submit 23/24 Dec (never late).

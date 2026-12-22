@@ -6,8 +6,8 @@ The engine only recommends a model whose tier meets the user's quality bar:
 below tier 2 unless the user explicitly chose cheapest.
 
 Tier placement is a judgment call backed by public leaderboards. Sources used
-for placement (checked 2026-12-18; Mistral/DeepSeek names updated at the
-2026-12-21 pricing re-verification, tier judgment unchanged):
+for placement (checked 2026-12-18; names updated at the 2026-12-21 and
+2026-12-22 pricing re-verifications, tier judgment unchanged):
 
 - LMArena leaderboard — https://lmarena.ai/leaderboard (overall chat quality)
 - Artificial Analysis — https://artificialanalysis.ai/models (quality index + price)
@@ -22,10 +22,10 @@ for placement (checked 2026-12-18; Mistral/DeepSeek names updated at the
 
 | Model | Why tier 3 |
 |---|---|
-| Claude Opus 4.1 | Anthropic's flagship; top-tier on SWE-bench and LMArena at release. |
-| Claude Sonnet 4.5 | Frontier-class coding/agentic scores on SWE-bench, priced below Opus — judgment call to keep it tier 3, it is the model most teams actually run. |
+| Claude Opus 5.5 | Anthropic's current flagship (Opus 4.1 retired); top-tier coding/agentic class. |
+| Claude Sonnet 5.5 | Frontier-class coding/agentic model priced below Opus — judgment call to keep it tier 3, it is the model most teams actually run. |
 | GPT-4o | OpenAI flagship-class multimodal model; strong LMArena placement. (Newer GPT-5-class models to be added at re-verification.) |
-| Gemini 2.5 Pro | Google flagship; top LMArena / Artificial Analysis quality index placements. |
+| Gemini 3.8 Flash | Google's current top Flash (serves former 2.5 Pro traffic since 2026-12-01) — judgment call: kept tier 3 as the successor row. |
 | DeepSeek V4 Pro | DeepSeek's current flagship (successor to R1, whose reasoning benchmarks were frontier-class: https://arxiv.org/abs/2501.12948). Judgment call: kept tier 3. |
 
 ## Tier 2 — strong mid-tier
@@ -33,8 +33,8 @@ for placement (checked 2026-12-18; Mistral/DeepSeek names updated at the
 | Model | Why tier 2 |
 |---|---|
 | GPT-4o mini | Small but capable; provider positions it for classification/extraction/chat at scale. |
-| Claude Haiku 4.5 | Fast tier with near-Sonnet quality on many tasks per Anthropic docs. |
-| Gemini 2.5 Flash | Mid-tier with strong Artificial Analysis quality/price. |
+| Claude Haiku 5.5 | Anthropic's fast tier; near-Sonnet quality on many tasks per Anthropic docs. |
+| Gemini 3.5 Flash-Lite | Serves former 2.5 Flash traffic since 2026-12-01 at the same price; mid-tier judgment kept. |
 | Mistral Large 4 / Magistral Medium | Large is Mistral's flagship but trails frontier labs on LMArena — judgment call: tier 2, not 3. |
 | DeepSeek V4.1 Flash | Current fast DeepSeek model (V3 lineage, https://arxiv.org/abs/2412.19437); strong price/quality, tier 2 judgment. |
 | Llama 3.3 70B, Llama 4 Scout (Groq) | Open-weight; 70B-class quality, Scout is a MoE with strong price/quality on Artificial Analysis. |

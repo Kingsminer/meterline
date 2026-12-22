@@ -44,3 +44,16 @@ prices, so those stay flagged. Also shipped one-click example workloads, an
 in-page price list, input sanitisation so old saved workloads cannot crash
 the app after a model removal, and accessibility polish. 28 tests passing,
 production build green. Tomorrow: final checks and submission assets.
+
+## 2026-12-22 — Day 5
+
+Final pricing check day, and it mattered: OpenAI was unchanged, but
+Anthropic had retired Opus 4.1 / Sonnet 4.5 (now Opus/Sonnet/Haiku 5.5,
+much cheaper) and Google had rerouted Gemini 2.5 Pro/Flash to 3.8 Flash /
+3.5 Flash-Lite on 1 December, billed at the new rates. The table now shows
+what users are actually billed, with ids kept stable so saved workloads and
+share links still work, and unsourced savings modelled as none instead of
+guessed. Also added a submission checklist for the 24 December deadline and
+the (still empty, real-conversations-only) user-interview file. 28 tests
+passing, production build green. Tomorrow: final readiness check and
+submission prep.

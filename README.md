@@ -23,7 +23,7 @@ Deploy: any Node host (Vercel/Netlify/Cloudflare/Render) — step-by-step in
 ## How it works
 
 - `lib/pricing.ts` — list prices for 17 models across 6 providers
-  (Mistral/DeepSeek re-verified against official pages 2026-12-21)
+  (all providers re-verified 2026-12-21/22; Groq still flagged)
   (OpenAI, Anthropic, Google, Mistral, DeepSeek, Llama on Groq).
   Sources: [PRICING_SOURCES.md](PRICING_SOURCES.md).
 - `lib/engine.ts` — deterministic cost engine. Levers apply in order
@@ -64,7 +64,7 @@ Deploy: any Node host (Vercel/Netlify/Cloudflare/Render) — step-by-step in
 
 ## Status
 
-Day 4 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
+Day 5 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
 pricing data, cost engine and landing page; Day 2 added plain-English
 intake with schema validation, rate limit + hard daily spend cap, and the
 lever-contribution chart; Day 3 added shareable report links with dynamic
@@ -72,5 +72,11 @@ OG images, segmented email capture, a health endpoint and deploy prep;
 Day 4 re-verified Mistral/DeepSeek pricing against official pages
 (corrected line-ups, 17 models), added example-workload presets, input
 sanitisation, an in-page price list and accessibility polish (28 tests).
-Remaining: live deploy, user interviews, final docs/screenshots.
+Day 5 re-verified OpenAI (unchanged), Anthropic and Google: retired
+Opus 4.1/Sonnet 4.5 and rerouted Gemini 2.5 rows replaced with the
+current billed line-ups (Opus/Sonnet/Haiku 5.5, Gemini 3.8 Flash /
+3.5 Flash-Lite), ids kept stable; added SUBMISSION.md checklist and the
+USER_INTERVIEWS.md template (to be filled from real conversations).
+Remaining: live deploy, user interviews, screenshots. See
+[SUBMISSION.md](SUBMISSION.md).
 See [BUILD_LOG.md](BUILD_LOG.md).

@@ -16,8 +16,8 @@ const base: WorkloadLine = {
 describe("cost engine", () => {
   it("computes current monthly cost from list prices", () => {
     const r = analyseLine({ ...base, repeatedPrefixShare: 0, batchableShare: 0 });
-    // Opus: (2000*15 + 500*75)/1e6 = $0.0675/req * 100k = $6,750
-    expect(r.currentMonthlyUsd).toBeCloseTo(6750, 6);
+    // Opus 5.5: (2000*4 + 500*20)/1e6 = $0.018/req * 100k = $1,800
+    expect(r.currentMonthlyUsd).toBeCloseTo(1800, 6);
   });
 
   it("downgrades to a cheaper model meeting the quality bar", () => {

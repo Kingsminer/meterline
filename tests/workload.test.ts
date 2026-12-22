@@ -83,6 +83,13 @@ describe("workload sanitisation (Day 4)", () => {
     // Re-verified 2026-12-21 against official pages (PRICING_SOURCES.md).
     const byId = new Map(MODELS.map((m) => [m.id, m]));
     expect(byId.get("mistral-large")!.inputPer1M).toBe(0.7);
+    // Re-verified 2026-12-22: retired Anthropic/Google rows replaced with
+    // the current billed line-up, ids kept stable for saved state.
+    expect(byId.get("claude-opus-4.1")!.name).toBe("Claude Opus 5.5");
+    expect(byId.get("claude-opus-4.1")!.inputPer1M).toBe(4);
+    expect(byId.get("claude-sonnet-4.5")!.outputPer1M).toBe(10);
+    expect(byId.get("gemini-2.5-pro")!.name).toBe("Gemini 3.8 Flash");
+    expect(byId.get("gpt-4o")!.inputPer1M).toBe(2.5);
     expect(byId.get("deepseek-v3")!.name).toContain("Flash");
     expect(byId.has("deepseek-v2-lite")).toBe(false);
   });
