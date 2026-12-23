@@ -57,3 +57,21 @@ guessed. Also added a submission checklist for the 24 December deadline and
 the (still empty, real-conversations-only) user-interview file. 28 tests
 passing, production build green. Tomorrow: final readiness check and
 submission prep.
+
+## 2026-12-23 — Day 6
+
+Finalisation day. Checked the repo against the assignment's required files
+and wrote the six that were missing: a retrospective of the 6 days, a
+go-to-market plan, unit economics from the actual architecture (no
+database, intake capped at $5/day, free-tier hosting), the landing copy
+exactly as shipped, metrics definitions, and the customer-conversations
+file. The honest parts: Meterline is not deployed yet, has no users or
+revenue, and 0 of the 3 real customer conversations are done — those files
+say so plainly rather than inventing numbers, and USER_INTERVIEWS.md stays
+empty until real conversations happen. README, build log and the
+submission checklist are updated to Day 6, and tests, typecheck, lint and
+the production build were re-run for the final commit. Remaining before
+the 24 December deadline: deploy via Netlify (the Vercel account is stuck
+in review) with a fresh LLM key in host env vars only, screenshots after
+deploy, the 3 interviews, and a private-window check — then submit, only
+after a final review.

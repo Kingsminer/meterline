@@ -144,7 +144,7 @@ export default async function ReportPage({
         Assumptions: levers apply in order downgrade → caching → batch → routing →
         committed capacity, each on the remaining cost, so nothing is double-counted.
         Routing assumes 30% simple requests; committed capacity is a flat 20% off
-        list; cache-write cost is excluded. List prices checked 18 Dec 2026.
+        list; cache-write cost is excluded. List prices re-verified 21–22 Dec 2026.
       </p>
     </main>
   );

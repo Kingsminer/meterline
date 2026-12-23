@@ -216,3 +216,50 @@ Tomorrow (Day 6, 23 Dec):
 - Submission-readiness check against the assignment requirements.
 - Screenshots/README live-URL slot if deploy account exists by then.
 - Final docs pass; submit 23/24 Dec (never late).
+
+## Day 6 — 2026-12-23
+
+Hours worked: not separately tracked — a finalisation session (docs,
+status updates, verification runs), no new product features.
+
+Shipped today:
+- Submission-readiness check against the assignment's required root files.
+  Six were missing and are now written, truthfully and specific to this
+  codebase: RETRO.md (what worked/didn't over the 6 days, from this log and
+  DEVLOG.md), GTM.md (pre-launch plan; no users or revenue claimed),
+  UNIT_ECONOMICS.md (cost model from the actual architecture — no database,
+  intake LLM capped at $5/day, free-tier hosting; assumptions labelled),
+  LANDING_COPY.md (the landing/report/email copy exactly as shipped in the
+  components), METRICS.md (funnel definitions and current status: not
+  deployed, no analytics, no data — nothing invented), and
+  CUSTOMER_CONVERSATIONS.md (honest status: 0 of 3 real conversations done,
+  still pending; questions and recording template; no fabricated entries,
+  pointing to USER_INTERVIEWS.md).
+- README status updated to Day 6; SUBMISSION.md checklist updated with the
+  remaining blockers and the Netlify deploy route.
+- Verification run: npm test, npm run typecheck, npm run lint and
+  npm run build (results recorded in the Day 6 commit / SUBMISSION.md).
+- Commits now span six distinct days (18–23 Dec).
+
+Learned:
+- The required-docs list is a useful audit: writing METRICS.md and
+  CUSTOMER_CONVERSATIONS.md forced the two weakest parts of the submission
+  (no deployment data, no conversations) to be stated plainly instead of
+  glossed over.
+- Deploy and customer conversations were both left too late; both needed
+  accounts/people, not code, so they should have started on Day 1 in
+  parallel with the build (see RETRO.md).
+
+Stuck on:
+- Live deploy: Vercel account is stuck in review, so deployment goes via
+  Netlify next; a fresh LLM API key must go in host env vars only (any key
+  previously pasted in chat must be revoked and never used).
+- Screenshots can only be taken after deploy.
+- User interviews still need Omkar's 3 real conversations — never fabricated.
+
+Next:
+- Deploy on Netlify, add live URL + screenshots to README, run the
+  DEPLOY.md smoke list, private-window check of live URL + share link.
+- Fill USER_INTERVIEWS.md from the 3 real conversations.
+- Show Omkar the final submission and submit only on his yes, by
+  24 Dec 23:59 IST at the latest (late submissions are not reviewed).

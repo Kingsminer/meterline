@@ -5,7 +5,8 @@ your workload and instantly see your current spend, cheaper models that meet
 your quality bar, and the pricing levers you are missing (prompt caching,
 batch pricing, routing, committed capacity), with total monthly/annual savings.
 
-**Live URL:** _deployment pending (this week)_ · **Screenshots/demo:** _added before submission_
+**Live URL:** _deployment pending — Netlify deploy next (Vercel account stuck
+in review)_ · **Screenshots/demo:** _added after deploy, before submission_
 
 ## Quick start
 
@@ -64,7 +65,7 @@ Deploy: any Node host (Vercel/Netlify/Cloudflare/Render) — step-by-step in
 
 ## Status
 
-Day 5 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
+Day 6 of a 6-day build (deadline 24 Dec 2026): Day 1 shipped scaffold,
 pricing data, cost engine and landing page; Day 2 added plain-English
 intake with schema validation, rate limit + hard daily spend cap, and the
 lever-contribution chart; Day 3 added shareable report links with dynamic
@@ -77,6 +78,15 @@ Opus 4.1/Sonnet 4.5 and rerouted Gemini 2.5 rows replaced with the
 current billed line-ups (Opus/Sonnet/Haiku 5.5, Gemini 3.8 Flash /
 3.5 Flash-Lite), ids kept stable; added SUBMISSION.md checklist and the
 USER_INTERVIEWS.md template (to be filled from real conversations).
-Remaining: live deploy, user interviews, screenshots. See
-[SUBMISSION.md](SUBMISSION.md).
+Day 6 (23 Dec) finalised the submission docs — [RETRO.md](RETRO.md),
+[GTM.md](GTM.md), [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md),
+[CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md),
+[LANDING_COPY.md](LANDING_COPY.md), [METRICS.md](METRICS.md) — and re-ran
+tests, typecheck, lint and the production build. The product is not
+deployed yet and has no users or revenue; the metrics and customer files
+say so plainly instead of inventing numbers.
+Remaining before submission: live deploy via Netlify (Vercel account stuck
+in review) with a fresh LLM key in host env vars only, screenshots after
+deploy, 3 real user interviews, and a private-window check of the live URL
+and a share link. See [SUBMISSION.md](SUBMISSION.md).
 See [BUILD_LOG.md](BUILD_LOG.md).

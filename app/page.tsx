@@ -451,7 +451,7 @@ export default function Home() {
           double-counted. Routing assumes 30% of requests are simple enough for a small
           model. Committed capacity is a flat 20% off list (Meterline discount assumption).
           Cache-write cost is excluded (prefix assumed already cached). Prices are list
-          prices checked 18 Dec 2026, Mistral and DeepSeek re-verified 21 Dec 2026 —
+          prices re-verified 21–22 Dec 2026 (Groq flagged in PRICING_SOURCES.md) —
           sources in PRICING_SOURCES.md in the repo.
         </p>
 
