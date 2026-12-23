@@ -5,8 +5,8 @@ your workload and instantly see your current spend, cheaper models that meet
 your quality bar, and the pricing levers you are missing (prompt caching,
 batch pricing, routing, committed capacity), with total monthly/annual savings.
 
-**Live URL:** _deployment pending — Netlify deploy next (Vercel account stuck
-in review)_ · **Screenshots/demo:** _added after deploy, before submission_
+**Live URL:** https://meterline-omkar.netlify.app · **Screenshots/demo:**
+_added after deploy, before submission_
 
 ## Quick start
 
@@ -82,11 +82,11 @@ Day 6 (23 Dec) finalised the submission docs — [RETRO.md](RETRO.md),
 [GTM.md](GTM.md), [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md),
 [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md),
 [LANDING_COPY.md](LANDING_COPY.md), [METRICS.md](METRICS.md) — and re-ran
-tests, typecheck, lint and the production build. The product is not
-deployed yet and has no users or revenue; the metrics and customer files
-say so plainly instead of inventing numbers.
-Remaining before submission: live deploy via Netlify (Vercel account stuck
-in review) with a fresh LLM key in host env vars only, screenshots after
-deploy, 3 real user interviews, and a private-window check of the live URL
-and a share link. See [SUBMISSION.md](SUBMISSION.md).
+tests, typecheck, lint and the production build. The product is deployed
+live on Netlify (https://meterline-omkar.netlify.app) and has no users or
+revenue yet; the metrics and customer files say so plainly instead of
+inventing numbers.
+Remaining before submission: a fresh LLM key in host env vars only,
+screenshots, 3 real user interviews, and a private-window check of the live
+URL and a share link. See [SUBMISSION.md](SUBMISSION.md).
 See [BUILD_LOG.md](BUILD_LOG.md).
