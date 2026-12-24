@@ -5,8 +5,11 @@ your workload and instantly see your current spend, cheaper models that meet
 your quality bar, and the pricing levers you are missing (prompt caching,
 batch pricing, routing, committed capacity), with total monthly/annual savings.
 
-**Live URL:** https://meterline-omkar.netlify.app · **Screenshots/demo:**
-_added after deploy, before submission_
+**Live URL:** https://meterline-omkar.netlify.app
+
+![Meterline home and workload form](docs/screenshots/home-form.png)
+
+![Meterline results — $2,400/mo current spend optimised to $62/mo](docs/screenshots/results.png)
 
 ## Quick start
 
@@ -86,7 +89,7 @@ tests, typecheck, lint and the production build. The product is deployed
 live on Netlify (https://meterline-omkar.netlify.app) and has no users or
 revenue yet; the metrics and customer files say so plainly instead of
 inventing numbers.
-Remaining before submission: a fresh LLM key in host env vars only,
-screenshots, 3 real user interviews, and a private-window check of the live
-URL and a share link. See [SUBMISSION.md](SUBMISSION.md).
+Remaining before submission: a fresh LLM key in host env vars only and
+3 real user interviews. Screenshots are above, and the live URL and a share
+link were checked loading without login. See [SUBMISSION.md](SUBMISSION.md).
 See [BUILD_LOG.md](BUILD_LOG.md).
