@@ -24,20 +24,19 @@ Late submissions are not reviewed. Submit on 23 Dec if possible, 24 Dec latest.
       .github/workflows/ci.yml (plus DEPLOY, SUBMISSION, USER_INTERVIEWS)
 
 ## Still needed before submitting (remaining blockers)
-- [ ] Live deploy via **Netlify** (Vercel account stuck in review) → put the
-      live URL in README ("Live URL" line) and in the submission form; run
-      the DEPLOY.md smoke list
+- [x] Live deploy via **Netlify**: https://meterline-omkar.netlify.app
+      (in README; verified loading 24 Dec morning, HTTP 200)
 - [ ] **Fresh** LLM API key in host env vars only, so plain-English intake
       works live (app works without it via the manual form, but intake is a
       headline feature). Any key previously pasted in chat must be
       revoked/rotated and never used; never commit a key to the repo
-- [ ] Screenshots/demo in README (after deploy)
+- [x] Screenshots in README (home/form + results, pushed 24 Dec, f9a5d16)
 - [ ] USER_INTERVIEWS.md / CUSTOMER_CONVERSATIONS.md filled from 3 real
       conversations (still pending with Omkar; never fabricated)
-- [ ] Final check: open live URL + a share link in a private window
+- [x] Final check: live URL + share link verified loading without login (23-24 Dec)
 - [ ] Show Omkar the final submission; submit only on his yes
 
 ## Submission form needs
 - GitHub repo: https://github.com/Kingsminer/meterline
-- Live URL: _pending Netlify deploy_
+- Live URL: https://meterline-omkar.netlify.app
 - Anything else the form asks, answered from BUILD_LOG.md / DEVLOG.md
